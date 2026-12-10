@@ -1,0 +1,100 @@
+<!doctype html>
+<html lang="ru">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Tinkoff Product Analytics — Mobile Banking Retention</title>
+<meta name="description" content="Интерактивный кейс Product Analytics: удержание новых пользователей мобильного банка, D30 Retention, активация и A/B-тест.">
+<style>
+:root{--ink:#17211d;--muted:#69756f;--paper:#f5f7f4;--white:#fff;--line:#e4e9e4;--green:#087e62;--mint:#dff4eb;--lime:#c8f169;--dark:#102a24;--orange:#f0a35a;--red:#bd655b;--shadow:0 18px 50px #19352a0d}
+*{box-sizing:border-box}html{scroll-behavior:smooth}body{margin:0;background:var(--paper);color:var(--ink);font:16px/1.6 Inter,Arial,sans-serif}a{color:inherit}.wrap{max-width:1120px;margin:auto;padding:0 28px}.nav{position:sticky;top:0;z-index:5;background:#f5f7f4eF;backdrop-filter:blur(14px);border-bottom:1px solid var(--line)}.navin{height:66px;display:flex;align-items:center;justify-content:space-between;gap:20px}.brand{font-weight:800;letter-spacing:-.04em}.brand span{color:var(--green)}.navlinks{display:flex;gap:20px;font-size:13px;color:var(--muted)}.navlinks a{text-decoration:none}.hero{padding:86px 0 70px;background:radial-gradient(circle at 85% 20%,#dff4eb 0,transparent 34%),var(--paper)}.eyebrow{font-size:12px;letter-spacing:.14em;text-transform:uppercase;color:var(--green);font-weight:800}.hero h1{font-size:clamp(42px,7vw,78px);line-height:.98;letter-spacing:-.065em;max-width:850px;margin:22px 0}.hero p{font-size:20px;color:var(--muted);max-width:720px}.herofoot{display:flex;gap:12px;flex-wrap:wrap;margin-top:30px}.pill{padding:8px 13px;border:1px solid #d5e1da;border-radius:999px;font-size:12px;color:#42534b;background:#ffffffa8}.hero-metric{margin-top:54px;background:var(--dark);color:white;border-radius:28px;padding:32px;display:grid;grid-template-columns:1.2fr 2fr;gap:30px;align-items:center;box-shadow:var(--shadow)}.hero-metric strong{font-size:clamp(54px,8vw,88px);line-height:1;letter-spacing:-.07em;color:var(--lime)}.hero-metric p{margin:10px 0 0;color:#c5d5ce;font-size:14px}.metric-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:14px}.metric{border-left:1px solid #ffffff30;padding-left:18px}.metric b{display:block;font-size:27px;letter-spacing:-.04em}.metric span{font-size:12px;color:#c5d5ce}.section{padding:78px 0;border-top:1px solid var(--line)}.section-head{display:grid;grid-template-columns:.7fr 1.3fr;gap:30px;margin-bottom:36px}.num{font-size:12px;color:var(--green);font-weight:800;letter-spacing:.12em}.section h2{font-size:clamp(32px,4.4vw,52px);line-height:1.04;letter-spacing:-.055em;margin:8px 0 14px}.lead{font-size:18px;color:var(--muted);max-width:680px;margin:0}.grid2{display:grid;grid-template-columns:1fr 1fr;gap:18px}.panel{background:var(--white);border:1px solid var(--line);border-radius:22px;padding:25px;box-shadow:var(--shadow)}.panel h3{margin:0 0 8px;font-size:18px;letter-spacing:-.03em}.small{color:var(--muted);font-size:13px}.bars{display:grid;gap:17px;margin-top:22px}.barrow{display:grid;grid-template-columns:65px 1fr 58px;gap:12px;align-items:center;font-size:13px}.track{height:12px;border-radius:20px;background:#edf1ed;overflow:hidden}.fill{height:100%;border-radius:20px;background:var(--green)}.fill.alt{background:#9ac8b5}.fill.orange{background:var(--orange)}.callout{padding:24px 26px;background:var(--mint);border-radius:20px;margin-top:18px}.callout b{font-size:25px;letter-spacing:-.04em}.callout p{margin:5px 0 0;color:#456258}.steps{display:grid;grid-template-columns:repeat(4,1fr);gap:12px}.step{padding:20px;border-top:3px solid var(--green);background:white;border-radius:0 0 16px 16px}.step b{display:block;margin-bottom:8px}.step p{margin:0;color:var(--muted);font-size:13px}.experiment{background:var(--dark);color:white;border-radius:26px;padding:32px}.experiment h3{font-size:26px;letter-spacing:-.04em;margin:0}.experiment p{color:#c5d5ce}.arms{display:grid;grid-template-columns:1fr 1fr;gap:14px;margin:24px 0}.arm{padding:20px;border:1px solid #ffffff35;border-radius:16px}.arm strong{display:block;font-size:36px;color:var(--lime)}.uplift{font-size:clamp(42px,7vw,70px);font-weight:800;letter-spacing:-.06em;color:var(--lime)}.ci{height:9px;background:#ffffff30;border-radius:10px;position:relative;margin:20px 0}.ci:before{content:"";position:absolute;left:<span class="kpi-count" data-count="42" data-prefix="" data-suffix="%" data-decimals="0">42%</span>;right:34%;height:100%;background:var(--lime);border-radius:10px}.ci:after{content:"0";position:absolute;left:50%;top:12px;color:#c5d5ce;font-size:11px}.note{font-size:12px;color:var(--muted);margin-top:18px}.darknote{color:#c5d5ce}.footer{padding:50px 0 70px;background:#edf2ed}.footer strong{font-size:24px;letter-spacing:-.04em}.footer p{color:var(--muted);max-width:760px}.btn{display:inline-block;padding:12px 18px;border-radius:999px;background:var(--green);color:white;text-decoration:none;font-weight:700;font-size:13px;margin-top:10px}.tag{display:inline-block;color:var(--green);font-weight:800;font-size:12px;text-transform:uppercase;letter-spacing:.1em;margin-bottom:8px}
+@media(max-width:760px){.wrap{padding:0 18px}.navlinks{display:none}.hero{padding:60px 0 48px}.hero-metric{grid-template-columns:1fr;padding:25px}.metric-grid{grid-template-columns:repeat(3,1fr)}.metric{padding-left:10px}.metric b{font-size:21px}.section{padding:55px 0}.section-head,.grid2{grid-template-columns:1fr}.steps{grid-template-columns:1fr 1fr}.arms{grid-template-columns:1fr}}
+
+.kpi-count{font-variant-numeric:tabular-nums;display:inline-block;min-width:1ch}
+[data-count]{opacity:.92}
+.reveal{opacity:0;transform:translateY(14px);transition:opacity .65s ease,transform .65s ease}
+.reveal.visible{opacity:1;transform:translateY(0)}
+.track .fill{transform:scaleX(0);transform-origin:left center;transition:transform 1.15s cubic-bezier(.2,.7,.2,1)}
+.track .fill.animated{transform:scaleX(1)}
+@media(prefers-reduced-motion:reduce){.reveal,.track .fill{transition:none}.reveal{opacity:1;transform:none}}
+</style></head>
+<body>
+<header class="nav"><div class="wrap navin"><div class="brand">PRODUCT <span>NOTES</span> / CASE 02</div><nav class="navlinks"><a href="#problem">Задача</a><a href="#retention">Retention</a><a href="#insights">Инсайты</a><a href="#experiment">A/B-тест</a><a href="#decision">Решение</a></nav></div></header>
+<main>
+<section class="hero"><div class="wrap"><div class="eyebrow">Product analytics · Synthetic portfolio case</div><h1>Как превратить первый вход в привычку?</h1><p>Исследование активации и удержания новых пользователей мобильного банка: от пользовательской воронки до проверки продуктовой гипотезы экспериментом.</p><div class="herofoot"><span class="pill">SQL · Python · DuckDB / SQLite</span><span class="pill">150 000 синтетических пользователей</span><span class="pill">FULL run · seed 20261124</span></div>
+<div class="hero-metric"><div><div class="eyebrow" style="color:#c8f169">Primary KPI · D30 retention</div><strong><span class="kpi-count" data-count="16.2" data-prefix="" data-suffix="%" data-decimals="1">16,2%</span></strong><p>Доля пользователей с активной сессией на 30-й день среди тех, для кого этот день наблюдаем.</p></div><div class="metric-grid"><div class="metric"><b><span class="kpi-count" data-count="58.4" data-prefix="" data-suffix="%" data-decimals="1">58,4%</span></b><span>Activation v1</span></div><div class="metric"><b>42%</b><span>Без meaningful action в первую неделю</span></div><div class="metric"><b><span class="kpi-count" data-count="1.13" data-prefix="+1,13" data-suffix=" п.п." data-decimals="2">+1,13 п.п.</span></b><span>ITT uplift в A/B-тесте</span></div></div></div></div></section>
+<section class="section" id="problem"><div class="wrap"><div class="section-head"><div><div class="num">01 / BUSINESS QUESTION</div><h2>Где теряется пользователь?</h2></div><p class="lead">Бизнес-задача — повысить удержание новых пользователей. Исследовательский фокус: какие первые действия связаны с устойчивым использованием приложения и какие изменения действительно подтверждаются экспериментом.</p></div><div class="panel reveal"><h3>Воронка первой недели</h3><p class="small">Доля пользователей от зарегистрированных сессиями (n = 148 500)</p><div class="bars">
+<div class="barrow"><span>Регистрация</span><div class="track"><div class="fill" style="width:100%"></div></div><b>100%</b></div>
+<div class="barrow"><span>Первый вход</span><div class="track"><div class="fill" style="width:99.9%"></div></div><b>99,9%</b></div>
+<div class="barrow"><span>Discovery</span><div class="track"><div class="fill" style="width:99.2%"></div></div><b>99,2%</b></div>
+<div class="barrow"><span>Действие 7д</span><div class="track"><div class="fill orange" style="width:58.4%"></div></div><b>58,4%</b></div>
+<div class="barrow"><span>D7</span><div class="track"><div class="fill alt" style="width:26.6%"></div></div><b><span class="kpi-count" data-count="26.6" data-prefix="" data-suffix="%" data-decimals="1">26,6%</span></b></div>
+<div class="barrow"><span>D30</span><div class="track"><div class="fill alt" style="width:16.2%"></div></div><b>16,2%</b></div></div><div class="callout reveal"><b>Главная точка потери — discovery → первое meaningful action.</b><p>Около 41% пользователей, дошедших до discovery, не совершают meaningful action в течение первой недели.</p></div></div></div></section>
+<section class="section" id="retention"><div class="wrap"><div class="section-head"><div><div class="num">02 / RETENTION</div><h2>Удержание резко падает в первую неделю</h2></div><p class="lead">Retention рассчитан по календарному дню относительно даты регистрации. Если горизонт ещё не наблюдаем, значение NULL, а не 0: это защищает метрику от правого цензурирования.</p></div><div class="grid2"><div class="panel reveal"><h3>Retention curve</h3><p class="small">Доля eligible-пользователей с валидной сессией</p><div class="bars">
+<div class="barrow"><span>D1</span><div class="track"><div class="fill" style="width:100%"></div></div><b><span class="kpi-count" data-count="57.2" data-prefix="" data-suffix="%" data-decimals="1">57,2%</span></b></div>
+<div class="barrow"><span>D7</span><div class="track"><div class="fill" style="width:46.5%"></div></div><b>26,6%</b></div>
+<div class="barrow"><span>D14</span><div class="track"><div class="fill" style="width:32%"></div></div><b><span class="kpi-count" data-count="18.3" data-prefix="" data-suffix="%" data-decimals="1">18,3%</span></b></div>
+<div class="barrow"><span>D30</span><div class="track"><div class="fill orange" style="width:28.4%"></div></div><b>16,2%</b></div>
+<div class="barrow"><span>D60</span><div class="track"><div class="fill alt" style="width:27%"></div></div><b><span class="kpi-count" data-count="15.4" data-prefix="" data-suffix="%" data-decimals="1">15,4%</span></b></div>
+<div class="barrow"><span>D90</span><div class="track"><div class="fill alt" style="width:26.4%"></div></div><b><span class="kpi-count" data-count="15.1" data-prefix="" data-suffix="%" data-decimals="1">15,1%</span></b></div></div></div><div class="panel reveal"><h3>Activation и D30</h3><p class="small">Сравнение пользователей с activation v1 и без неё</p><div style="display:flex;gap:24px;align-items:end;margin:34px 0 18px"><div style="flex:1"><div style="font-size:38px;font-weight:800;color:var(--green)"><span class="kpi-count" data-count="23.45" data-prefix="" data-suffix="%" data-decimals="2">23,45%</span></div><div class="track"><div class="fill" style="width:100%"></div></div><div class="small">Активированы</div></div><div style="flex:1"><div style="font-size:38px;font-weight:800;color:var(--orange)"><span class="kpi-count" data-count="5.96" data-prefix="" data-suffix="%" data-decimals="2">5,96%</span></div><div class="track"><div class="fill orange" style="width:25.4%"></div></div><div class="small">Не активированы</div></div></div><p class="note">Это наблюдательная связь, а не доказательство того, что activation сама по себе вызывает рост retention.</p></div></div></div></section>
+<section class="section" id="insights"><div class="wrap"><div class="section-head"><div><div class="num">03 / WHAT WE LEARNED</div><h2>Не всякая корреляция — продуктовый рычаг</h2></div><p class="lead">Сегментация и разбор смешения факторов помогают не перепутать поведение сильных пользователей с эффектом конкретной функции.</p></div><div class="grid2"><div class="panel reveal"><span class="tag">First value</span><h3>Важнее получить первую ценность, чем выбрать её тип</h3><p>При отсутствии first value D30 — 2,3%. Для пользователей с first value показатели по типам находятся примерно в диапазоне 19,6–26,2%.</p><div class="callout reveal"><b>2,3% vs 19,6–26,2%</b><p>D30 retention: без первого value против разных типов первого value.</p></div></div><div class="panel reveal"><span class="tag">Simpson's paradox</span><h3>Позитивный aggregate может вводить в заблуждение</h3><p>Просмотр кредитного баннера выглядит положительно в aggregate (<span class="kpi-count" data-count="3.2" data-prefix="+3,2" data-suffix=" п.п." data-decimals="1">+3,2 п.п.</span>), но внутри каждой acquisition-страты связь отрицательная.</p><div class="callout reveal"><b><span class="kpi-count" data-count="1.11" data-prefix="−1,11" data-suffix=" п.п." data-decimals="2">−1,11 п.п.</span></b><p>Стандартизированная разница после учёта структуры acquisition-страт.</p></div></div><div class="panel reveal"><span class="tag">Confounding</span><h3>Cashback adoption не доказывает эффект cashback</h3><p>У активировавших cashback D30 выше на 16,4 п.п.; после поправки на наблюдаемые сегменты разрыв остаётся около 14,3 п.п. Это не причинная оценка.</p></div><div class="panel reveal"><span class="tag">Acquisition</span><h3>Retention нельзя оценивать отдельно от стоимости канала</h3><p>У каналов различаются качество аудитории и стоимость. Существующие клиенты имеют высокий retention, но это не означает инкрементальный эффект привлечения.</p></div></div></div></section>
+<section class="section" id="experiment"><div class="wrap"><div class="section-head"><div><div class="num">04 / EXPERIMENT</div><h2>Гипотезу проверили A/B-тестом</h2></div><p class="lead">Тестировали персонализированный onboarding: пользователь выбирает первое полезное действие. Основной анализ — ITT среди валидно назначенных пользователей с наблюдаемым D30.</p></div><div class="experiment"><span class="tag" style="color:#c8f169">Primary metric · D30 retention</span><h3>Персонализированный onboarding улучшил D30</h3><div class="arms"><div class="arm"><div class="small darknote">Контроль · стандартный onboarding</div><strong><span class="kpi-count" data-count="15.79" data-prefix="" data-suffix="%" data-decimals="2">15,79%</span></strong><span class="small darknote">D30 retention</span></div><div class="arm"><div class="small darknote">Тест · выбор первого действия</div><strong><span class="kpi-count" data-count="16.92" data-prefix="" data-suffix="%" data-decimals="2">16,92%</span></strong><span class="small darknote">D30 retention</span></div></div><div class="uplift">+1,13 п.п.</div><p><span class="kpi-count" data-count="7.1" data-prefix="+7,1" data-suffix="%" data-decimals="1">+7,1%</span> относительно контроля · 95% CI: +0,67…+1,59 п.п. · p = 1,6 × 10⁻⁶</p><div class="ci"></div><div class="grid2"><div><b><span class="kpi-count" data-count="9.61" data-prefix="+9,61" data-suffix=" п.п." data-decimals="2">+9,61 п.п.</span></b><p class="small darknote">Рост activation</p></div><div><b><span class="kpi-count" data-count="1.97" data-prefix="−1,97" data-suffix=" дня" data-decimals="2">−1,97 дня</span></b><p class="small darknote">Сокращение среднего TTFV среди пользователей с first value</p></div></div><p class="note darknote">Рандомизация и баланс групп прошли проверки. Guardrails не ухудшились: tickets и complaints снизились, transaction failure и error rate остались примерно на прежнем уровне.</p></div></div></section>
+<section class="section" id="decision"><div class="wrap"><div class="section-head"><div><div class="num">05 / PRODUCT DECISION</div><h2>Что делать дальше</h2></div><p class="lead">Эксперимент поддерживает причинный вывод для персонализированного onboarding. Наблюдательные связи по cashback и кредитному баннеру не являются основанием для продуктового rollout.</p></div><div class="steps"><div class="step reveal"><b>1. Масштабировать</b><p>Продолжить rollout персонализированного onboarding, контролируя D30 и защитные метрики.</p></div><div class="step reveal"><b>2. Уточнить сценарий</b><p>Проверить, какие первые действия лучше помогают разным группам пользователей.</p></div><div class="step reveal"><b>3. Следующий тест</b><p>Напоминания на D2 и D4 о выбранном первом действии для тех, кто ещё не активировался.</p></div><div class="step reveal"><b>4. Измерить эффект</b><p>Основная метрика D30; guardrails — opt-outs, обращения, жалобы и ошибки.</p></div></div><div class="callout" style="margin-top:24px"><b>Ограничения исследования</b><p>Все данные синтетические и не отражают реальные показатели Tinkoff. Наблюдательные результаты — ассоциации; причинная интерпретация допустима только для рандомизированного A/B-теста. D60/D90 ограничены правым цензурированием. SQL-скрипты в этой сборке выполнялись на SQLite; путь DuckDB не был проверен.</p></div></div></section>
+</main><footer class="footer"><div class="wrap"><strong>Tinkoff Product Analytics Case</strong><p>Портфолио-кейс на синтетических данных · SQL · Python · SQLite · продуктовые метрики · когортный анализ · A/B-тестирование.</p><p>Исследование создано исключительно в образовательных целях. Оно не является внутренним исследованием Tinkoff и не использует реальные данные компании.</p><a class="btn" href="#top" onclick="window.scrollTo({top:0,behavior:'smooth'});return false">Вернуться наверх ↑</a></div></footer>
+
+<script>
+(() => {
+  const reduced = window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+  const format = (n, decimals) => Number(n).toFixed(decimals).replace('.', ',');
+  function countUp(el) {
+    if (el.dataset.done) return;
+    el.dataset.done = '1';
+    const target = Number(el.dataset.count);
+    const decimals = Number(el.dataset.decimals || 0);
+    const prefix = el.dataset.prefix || '';
+    const suffix = el.dataset.suffix || '';
+    if (reduced || !Number.isFinite(target)) {
+      el.textContent = prefix + format(target, decimals) + suffix;
+      return;
+    }
+    const start = performance.now(), duration = 1250;
+    function frame(now) {
+      const t = Math.min(1, (now - start) / duration);
+      const eased = 1 - Math.pow(1 - t, 3);
+      el.textContent = prefix + format(target * eased, decimals) + suffix;
+      if (t < 1) requestAnimationFrame(frame);
+    }
+    requestAnimationFrame(frame);
+  }
+  const reveal = document.querySelectorAll('.reveal');
+  const counters = document.querySelectorAll('[data-count]');
+  const bars = document.querySelectorAll('.track .fill');
+  if ('IntersectionObserver' in window) {
+    const io = new IntersectionObserver(entries => {
+      entries.forEach(entry => {
+        if (!entry.isIntersecting) return;
+        entry.target.classList.add('visible');
+        entry.target.querySelectorAll?.('[data-count]').forEach(countUp);
+        if (entry.target.matches('[data-count]')) countUp(entry.target);
+        entry.target.querySelectorAll?.('.track .fill').forEach(bar => bar.classList.add('animated'));
+        io.unobserve(entry.target);
+      });
+    }, {threshold: 0.18});
+    reveal.forEach(el => io.observe(el));
+    counters.forEach(el => io.observe(el));
+    bars.forEach(bar => {
+      const observer = new IntersectionObserver(entries => {
+        entries.forEach(e => {
+          if (e.isIntersecting) { bar.classList.add('animated'); observer.disconnect(); }
+        });
+      }, {threshold: 0.2});
+      observer.observe(bar);
+    });
+  } else {
+    reveal.forEach(el => el.classList.add('visible'));
+    counters.forEach(countUp);
+    bars.forEach(bar => bar.classList.add('animated'));
+  }
+})();
+</script>
+
+</body></html>
